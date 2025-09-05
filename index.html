@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GitHub Finder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 6px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 350px;
+    }
+
+    h1 {
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 65%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 8px 12px;
+      margin-left: 5px;
+      background: #007bff;
+      border: none;
+      color: white;
+      font-size: 14px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    #result {
+      margin-top: 15px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    #result a {
+      display: inline-block;
+      margin-top: 8px;
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    #result a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>GitHub Finder</h1>
+    <input id="username" placeholder="Enter username">
+    <button onclick="findUser()">Search</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    async function findUser() {
+      const name = document.getElementById('username').value;
+      if (!name) {
+        alert('Enter username');
+        return;
+      }
+      const res = await fetch(`https://api.github.com/users/${name}`);
+      if (!res.ok) {
+        document.getElementById('result').innerText = 'User not found';
+        return;
+      }
+      const user = await res.json();
+      document.getElementById('result').innerHTML =
+        `<p><strong>Name:</strong> ${user.name || user.login}</p>
+         <p><strong>Followers:</strong> ${user.followers}</p>
+         <p><strong>Repos:</strong> ${user.public_repos}</p>
+         <a href='${user.html_url}' target='_blank'>View Profile</a>`;
+    }
+  </script>
+</body>
+</html>
